@@ -1,15 +1,30 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f7d9da;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+}
+
+.envlope-wrapper {
+  height: 380px;
+  padding-top: 1px;
+}
+
 #envelope {
-  margin: 150px;
   position: relative;
   width: 280px;
   height: 180px;
-  border-bottom-left-radius: 6px;
-  border-bottom-right-radius: 6px;
-  margin-left: auto;
-  margin-right: auto;
-  top: 150px;
-  background-color: #f9c5c8;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  margin: 150px auto 0;
+  background: #f9c5c8;
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.2);
+  transition: transform 1s, opacity 1s;
 }
 
 .front {
@@ -23,11 +38,10 @@
   border-left: 140px solid transparent;
   border-right: 140px solid transparent;
   border-bottom: 82px solid transparent;
-  /* a little smaller */
   border-top: 98px solid #ff3333;
-  /* a little larger */
   transform-origin: top;
-  pointer-events: none;
+  transition: transform .5s;
+  z-index: 5;
 }
 
 .pocket {
@@ -35,35 +49,19 @@
   border-right: 140px solid #ff9999;
   border-bottom: 90px solid #fd8787;
   border-top: 90px solid transparent;
-  border-bottom-left-radius: 6px;
-  border-bottom-right-radius: 6px;
+  border-radius: 0 0 6px 6px;
+  z-index: 4;
 }
 
 .letter {
-  position: relative;
-  background-color: #f9c5c8;
+  position: absolute;
   width: 90%;
-  margin-left: auto;
-  margin-right: auto;
   height: 90%;
   top: 5%;
+  left: 5%;
+  background: #f9c5c8;
   border-radius: 6px;
-  box-shadow: 0 2px 26px rgba(0, 0, 0, 0.12);
-}
-
-.letter:after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background-image: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0) 25%,
-    rgba(239, 215, 239, 0.7) 55%,
-    #eed7ef 100%
-  );
+  z-index: 2;
 }
 
 .words {
@@ -71,79 +69,55 @@
   left: 10%;
   width: 80%;
   height: 14%;
-  background-color: #fdb7ba;
+  background: #fdb7ba;
+  text-align: center;
+  color: #a10035;
+  font-size: 10px;
 }
 
-.words.line1 {
-  top: 15%;
-  width: 20%;
-  height: 7%;
-}
-
-.words.line2 {
-  top: 30%;
-}
-
-.words.line3 {
-  top: 50%;
-}
-
-.words.line4 {
-  top: 70%;
-}
+.line2 { top: 30%; }
+.line3 { top: 50%; }
+.line4 { top: 70%; }
 
 .open .flap {
   transform: rotateX(180deg);
-  transition: transform 0.4s ease, z-index 0.6s;
-  z-index: 1;
 }
 
 .close .flap {
   transform: rotateX(0deg);
-  transition: transform 0.4s 0.6s ease, z-index 1s;
-  z-index: 5;
 }
 
-.close .letter {
-  transform: translateY(0px);
-  transition: transform 0.4s ease, z-index 1s;
-  z-index: 1;
-}
-
-.open .letter {
-  transform: translateY(-60px);
-  transition: transform 0.4s 0.6s ease, z-index 0.6s;
-  z-index: 2;
+#envelope.fly {
+  transform: translateY(-600px) scale(.5);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .hearts {
   position: absolute;
   top: 90px;
-  left: 0;
-  right: 0;
-  z-index: 2;
+  z-index: 6;
 }
 
 .heart {
   position: absolute;
   bottom: 0;
-  right: 10%;
-  pointer-events: none;
 }
 
 .heart:before,
 .heart:after {
-  position: absolute;
   content: "";
-  left: 50px;
-  top: 0;
-  width: 50px;
-  height: 80px;
+  position: absolute;
+  width: 30px;
+  height: 50px;
   background: #d00000;
-  border-radius: 50px 50px 0 0;
+  border-radius: 30px 30px 0 0;
+}
+
+.heart:before {
+  left: 30px;
   transform: rotate(-45deg);
   transform-origin: 0 100%;
-  pointer-events: none;
 }
 
 .heart:after {
@@ -152,224 +126,194 @@
   transform-origin: 100% 100%;
 }
 
-.close .heart {
-  opacity: 0;
-  -webkit-animation: none;
-  animation: none;
+.a1 { left: 50px; animation: up 4s linear infinite; }
+.a2 { left: 130px; animation: up 5s linear infinite; }
+.a3 { left: 200px; animation: up 6s linear infinite; }
+
+@keyframes up {
+  from { top: 0; opacity: 1; }
+  to { top: -600px; opacity: 0; }
 }
 
-.a1 {
-  left: 20%;
-  transform: scale(0.6);
-  opacity: 1;
-  -webkit-animation: slideUp 4s linear 1, sideSway 2s ease-in-out 4 alternate;
-  -moz-animation: slideUp 4s linear 1, sideSway 2s ease-in-out 4 alternate;
-  -webkit-animation-fill-mode: forwards;
-  animation-fill-mode: forwards;
-  -webkit-animation-delay: 0.7s;
-  animation-delay: 0.7s;
+/* MUSTAQIL MAKTUB */
+#bigLetter {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(88vw, 500px);
+  height: min(75vh, 650px);
+  background: #fff0f3;
+  border: 3px solid #ff9999;
+  border-radius: 18px;
+  padding: 30px 22px;
+  box-shadow: 0 10px 50px rgba(0,0,0,.3);
+  z-index: 9999;
+  color: #a10035;
+  animation: letterShow .8s ease;
 }
 
-.a2 {
-  left: 55%;
-  transform: scale(1);
-  opacity: 1;
-  -webkit-animation: slideUp 5s linear 1, sideSway 4s ease-in-out 2 alternate;
-  -moz-animation: slideUp 5s linear 1, sideSway 4s ease-in-out 2 alternate;
-  -webkit-animation-fill-mode: forwards;
-  animation-fill-mode: forwards;
-  -webkit-animation-delay: 0.7s;
-  animation-delay: 0.7s;
+@keyframes letterShow {
+  from {
+      opacity: 0;
+      transform: translate(-50%, 50%) scale(.5);
+  }
+  to {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+  }
 }
 
-.a3 {
-  left: 10%;
-  transform: scale(0.8);
-  opacity: 1;
-  -webkit-animation: slideUp 7s linear 1, sideSway 2s ease-in-out 6 alternate;
-  -moz-animation: slideUp 7s linear 1, sideSway 2s ease-in-out 6 alternate;
-  -webkit-animation-fill-mode: forwards;
-  animation-fill-mode: forwards;
-  -webkit-animation-delay: 0.7s;
-  animation-delay: 0.7s;
+#bigLetter h2 {
+  text-align: center;
+  color: #e60050;
+  margin: 5px 0 20px;
 }
 
-@-webkit-keyframes slideUp {
-  0% {
-    top: 0;
-  }
-  100% {
-    top: -600px;
-  }
-}
-@keyframes slideUp {
-  0% {
-    top: 0;
-  }
-  100% {
-    top: -600px;
-  }
-}
-@-webkit-keyframes sideSway {
-  0% {
-    margin-left: 0px;
-  }
-  100% {
-    margin-left: 50px;
-  }
-}
-@keyframes sideSway {
-  0% {
-    margin-left: 0px;
-  }
-  100% {
-    margin-left: 50px;
-  }
-}
-body {
-  background-color: #f7d9da;
+.message {
+  height: calc(100% - 75px);
+  overflow-y: auto;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  font-size: 17px;
+  line-height: 1.9;
+  padding: 5px;
 }
 
-.envlope-wrapper {
-  height: 380px;
+#letterClose {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  border: none;
+  background: #ff8da1;
+  color: white;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
 }
 
 .reset {
   text-align: center;
+  position: relative;
+  z-index: 10000;
 }
 
 .reset button {
-  font-weight: 800;
-  font-style: normal;
-  transition: all 0.1s linear;
-  -webkit-appearance: none;
-  background-color: transparent;
-  border: solid 2px #ff5757;
-  border-radius: 4px;
+  background: transparent;
+  border: 2px solid #ff5757;
   color: #ff5757;
-  display: inline-block;
-  font-size: 14px;
-  text-transform: uppercase;
+  border-radius: 5px;
+  padding: 12px 20px;
   margin: 5px;
-  padding: 10px;
-  line-height: 1em;
-  text-decoration: none;
-  min-width: 120px;
   cursor: pointer;
+  font-weight: bold;
 }
 
 .reset button:hover {
-  background-color: #fc9d9d;
-  color: #a10000;
+  background: #fc9d9d;
+  color: white;
 }
 
-@media (max-width: 768px) {
+@media(max-width:480px) {
   #envelope {
-    margin: 50px;
-    width: 200px;
-    height: 130px;
-    top: 100px;
+      transform-origin: center;
+      width: 200px;
+      height: 130px;
+      margin-top: 130px;
   }
 
   .flap {
-    border-left: 100px solid transparent;
-    border-right: 100px solid transparent;
-    border-bottom: 60px solid transparent;
-    border-top: 70px solid #ff3333;
+      border-left-width: 100px;
+      border-right-width: 100px;
+      border-top-width: 70px;
+      border-bottom-width: 60px;
   }
 
   .pocket {
-    border-left: 100px solid #ff9999;
-    border-right: 100px solid #ff9999;
-    border-bottom: 60px solid #fd8787;
-    border-top: 60px solid transparent;
+      border-left-width: 100px;
+      border-right-width: 100px;
+      border-top-width: 60px;
+      border-bottom-width: 60px;
   }
 
-  .letter {
-    width: 85%;
-    height: 85%;
-    top: 7%;
+  #bigLetter {
+      width: 92vw;
+      height: 75vh;
+      padding: 25px 16px;
   }
 
-  .words {
-    height: 10%;
-    width: 70%;
-    left: 15%;
-  }
-
-  .words.line1 {
-    top: 12%;
-    width: 15%;
-  }
-
-  .words.line2 {
-    top: 25%;
-  }
-
-  .words.line3 {
-    top: 40%;
-  }
-
-  .words.line4 {
-    top: 55%;
-  }
-
-  .hearts {
-    top: 70px;
-  }
-
-  .heart {
-    bottom: 0;
-    right: 5%;
-  }
-
-  .a1, .a2, .a3 {
-    transform: scale(0.5);
-  }
-
-  .reset button {
-    font-size: 12px;
-    padding: 8px;
-    min-width: 100px;
+  .message {
+      font-size: 15px;
   }
 }
 
-@media (max-width: 480px) {
-  #envelope {
-    width: 150px;
-    height: 100px;
-    top: 70px;
+
+/* TUGMALARNI XAT TAGIGA JOYLASHTIRISH */
+
+.reset {
+  position: fixed;
+  top: calc(50% + min(37.5vh, 325px) + 20px);
+  left: 0;
+  width: 100%;
+  text-align: center;
+  z-index: 10001;
+}
+
+/* XAT OCHILGANDA TUGMALAR JOYI */
+#bigLetter {
+  z-index: 9999;
+}
+
+.reset button {
+  position: relative;
+  z-index: 10002;
+}
+
+@media (max-height: 600px) {
+  .reset {
+      top: auto;
+      bottom: 10px;
+  }
+}
+ /* Barcha ekranlarga moslashuv */
+html, body {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+#bigLetter {
+  width: min(88vw, 500px);
+  height: min(75dvh, 650px);
+  max-height: 85dvh;
+}
+
+.message {
+  overflow-y: auto;
+  overflow-x: hidden;
+  overflow-wrap: anywhere;
+}
+
+.reset {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@media (max-width: 360px) {
+  #bigLetter {
+      width: 94vw;
+      height: 72dvh;
+      padding: 22px 12px;
   }
 
-  .flap {
-    border-left: 75px solid transparent;
-    border-right: 75px solid transparent;
-    border-bottom: 45px solid transparent;
-    border-top: 55px solid #ff3333;
+  .message {
+      font-size: 14px;
   }
+}
 
-  .pocket {
-    border-left: 75px solid #ff9999;
-    border-right: 75px solid #ff9999;
-    border-bottom: 45px solid #fd8787;
-    border-top: 45px solid transparent;
-  }
-
-  .letter {
-    width: 80%;
-    height: 80%;
-    top: 10%;
-  }
-
-  .words {
-    height: 8%;
-    width: 60%;
-    left: 20%;
-  }
-
-  .reset button {
-    font-size: 10px;
-    padding: 6px;
-    min-width: 90px;
+@media (min-width: 768px) {
+  #bigLetter {
+      width: min(75vw, 550px);
   }
 }
